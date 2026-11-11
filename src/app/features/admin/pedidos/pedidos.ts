@@ -32,6 +32,7 @@ export class AdminPedidos implements OnInit {
   protected readonly estados = ESTADOS;
   protected readonly cargando = this.api.cargando;
   protected readonly error = this.api.error;
+  protected readonly hayMas = this.api.hayMas;
   protected readonly filtro = signal<EstadoPedido | 'todos'>('todos');
   protected readonly visibles = computed(() =>
     this.api.pedidos().filter(p => this.filtro() === 'todos' || p.estado === this.filtro()),
@@ -44,6 +45,10 @@ export class AdminPedidos implements OnInit {
 
   protected recargar() {
     void this.api.cargar();
+  }
+
+  protected cargarMas() {
+    void this.api.cargarMas();
   }
 
   protected texto(estado: EstadoPedido) {

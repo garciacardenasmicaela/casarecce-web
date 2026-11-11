@@ -21,7 +21,7 @@
         </button>
         <a mat-menu-item routerLink="/admin">
           <mat-icon>manage_accounts</mat-icon>
-          <span>Admin</span>
+          <span>Panel de control</span>
         </a>
       }
     </mat-menu>
@@ -33,7 +33,7 @@
     </nav>
 
     <a routerLink="/" class="logo" aria-label="Casarecce, inicio">
-      <app-brand-logo />
+      <app-brand-logo [tamano]="54" />
     </a>
 
     @if (!esMovil()) {
@@ -43,8 +43,8 @@
           <mat-icon>{{ descuento.activo() ? "check" : "redeem" }}</mat-icon>
           @if (descuento.activo()) { 10% Activo } @else { 10% OFF 1ª Compra }
         </button>
-        <a mat-stroked-button routerLink="/admin" class="admin">
-          <mat-icon>manage_accounts</mat-icon>Admin
+        <a mat-icon-button routerLink="/admin" class="admin" aria-label="Panel de control" matTooltip="Panel de control">
+          <mat-icon>lock</mat-icon>
         </a>
         <button #botonPedido mat-flat-button class="pedido" (click)="dialogs.abrirCarrito()">
           <mat-icon>shopping_bag</mat-icon>

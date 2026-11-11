@@ -1,10 +1,15 @@
 @use 'variables' as v;
 @use 'mixins' as m;
 
-:host { display: block; @include m.contenedor(64rem); padding-block: 1.5rem; }
-.grilla {
-  display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; max-width: 48rem; margin: 2rem auto 0;
-  @include m.desde(v.$bp-sm) { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+// Pegada bajo el header (que mide --alto-header); en celular se desliza de costado
+:host {
+  display: block; position: sticky; top: var(--alto-header); z-index: 30;
+  background: v.$crema-light;
 }
-
-@media (max-width: 359.98px) { .grilla { gap: 0.25rem; } }
+.barra {
+  @include m.contenedor(78rem);
+  display: flex; gap: 0.625rem; padding-block: 0.75rem; overflow-x: auto; scrollbar-width: none;
+  scroll-snap-type: x proximity; &::-webkit-scrollbar { display: none; }
+  > * { flex: 0 0 auto; scroll-snap-align: start; }
+  @include m.mat-desde(v.$mat-sm) { justify-content: center; }
+}

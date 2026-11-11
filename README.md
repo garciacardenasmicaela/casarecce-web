@@ -55,3 +55,7 @@ Las páginas `/privacidad` y `/terminos` usan los textos de `src/app/features/le
 
 ## Medir rendimiento
 Con la web publicada (o `npm run build` en tu compu y servir `dist/`), abrí Chrome → DevTools → Lighthouse y corré el análisis en modo móvil. Objetivo: Performance y Accesibilidad por encima de 90. Las fotos del admin se reducen solas (máx. 1200 px, WebP) al subirlas.
+
+## Auditoría y tests
+- Informe: `AUDITORIA.md`. Migración posterior a la auditoría: `supabase/migrations/0008_endurecimiento_auditoria.sql`.
+- Tests unitarios: `npm run test:unit` (compila `test/**` con `tsc` y los corre con `node --test`; cubren servicios, utilidades, formularios y el mensaje de WhatsApp).

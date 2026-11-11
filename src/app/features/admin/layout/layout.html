@@ -9,7 +9,7 @@
     </nav>
 
     <a routerLink="/admin" class="logo" aria-label="Panel de control Casarecce">
-      <app-brand-logo />
+      <app-brand-logo [tamano]="54" />
     </a>
 
     <div class="acciones">
@@ -31,6 +31,14 @@
     }
   </nav>
 </mat-toolbar>
+
+<section class="banda">
+  <div class="banda-interior">
+    <p class="eyebrow">Panel de control</p>
+    <h1>Gestioná tu local</h1>
+    <p>Stock y precios, pedidos, clientes y novedades de Casarecce.</p>
+  </div>
+</section>
 
 <main class="contenido">
   <router-outlet />

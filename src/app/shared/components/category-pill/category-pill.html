@@ -1,4 +1,5 @@
-<button type="button" matRipple class="pill" [class.activa]="activa()" (click)="seleccionar.emit()">
-  <span class="circulo"><mat-icon>{{ icono() }}</mat-icon></span>
+<button type="button" matRipple class="chip" [class.activa]="activa()" [attr.aria-pressed]="activa()" (click)="seleccionar.emit()">
+  <mat-icon>{{ icono() }}</mat-icon>
   <span class="etiqueta">{{ etiqueta() }}</span>
+  @if (cantidad() !== undefined) { <span class="cuenta">{{ cantidad() }}</span> }
 </button>

@@ -1,19 +1,29 @@
-import { Injectable, computed, inject, signal } from '@angular/core';
+import { DestroyRef, Injectable, computed, inject, signal } from '@angular/core';
 import { environment } from '../../../environments/environment';
-import { CATEGORIAS, STOCK_REPOSICION } from '../config/local.config';
+import { CATEGORIAS, STOCK_MAXIMO, STOCK_REPOSICION } from '../config/local.config';
 import { PRODUCTOS_MOCK } from '../data/mock-data';
 import { CategoriaFiltro, ImagenNueva, NuevoProducto, Producto } from '../models';
 import { reducirImagen } from '../../shared/utils/imagen';
 import { NotificationService } from './notification.service';
 import { SupabaseService } from './supabase.service';
 
+const REFRESCO_MS = 60_000;
+
 export const IMAGEN_PLATO_POR_DEFECTO =
   'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&q=80&w=800';
+
+/** Entero entre 0 y STOCK_MAXIMO (cualquier otra cosa, incluido NaN, queda en 0). */
+export function limitarStock(unidades: number): number {
+  return Number.isFinite(unidades) ? Math.min(STOCK_MAXIMO, Math.max(0, Math.floor(unidades))) : 0;
+}
 
 @Injectable({ providedIn: 'root' })
 export class CatalogService {
   private readonly supabase = inject(SupabaseService);
   private readonly notificar = inject(NotificationService);
+  private readonly destroyRef = inject(DestroyRef);
+  /** Número de la última carga pedida: una respuesta lenta y vieja no pisa a una más nueva. */
+  private cargaActual = 0;
 
   readonly categorias = CATEGORIAS;
   readonly productos = signal<Producto[]>(environment.modoDemo ? PRODUCTOS_MOCK : []);
@@ -27,6 +37,14 @@ export class CatalogService {
     return cat === 'all' ? this.productos() : this.productos().filter(p => p.categoria === cat);
   });
 
+  /** Cantidad de productos por categoría (para los contadores de los filtros). */
+  readonly conteos = computed(() => {
+    const lista = this.productos();
+    return Object.fromEntries(
+      this.categorias.map(c => [c.slug, c.slug === 'all' ? lista.length : lista.filter(p => p.categoria === c.slug).length]),
+    ) as Record<CategoriaFiltro, number>;
+  });
+
   readonly tituloActual = computed(
     () => this.categorias.find(c => c.slug === this.categoriaActiva())?.titulo ?? 'Carta Completa',
   );
@@ -35,22 +53,27 @@ export class CatalogService {
     if (environment.modoDemo) return;
     void this.cargar();
     // El stock cambia durante el día: se refresca al volver a la pestaña y cada minuto mientras se mira la página
-    document.addEventListener('visibilitychange', () => {
+    const refrescar = () => {
       if (document.visibilityState === 'visible') void this.cargar(true);
+    };
+    document.addEventListener('visibilitychange', refrescar);
+    const intervalo = setInterval(refrescar, REFRESCO_MS);
+    this.destroyRef.onDestroy(() => {
+      document.removeEventListener('visibilitychange', refrescar);
+      clearInterval(intervalo);
     });
-    setInterval(() => {
-      if (document.visibilityState === 'visible') void this.cargar(true);
-    }, 60_000);
   }
 
   /** `silencioso`: refresco en segundo plano (sin barra de carga ni avisos de error). */
   async cargar(silencioso = false) {
+    const numero = ++this.cargaActual;
     if (!silencioso) this.cargando.set(true);
     const { data, error } = await this.supabase.client
       .from('productos')
       .select('id, categoria, nombre, descripcion, precio, porciones, imagen_url, stock')
       .order('created_at', { ascending: false })
       .order('nombre');
+    if (numero !== this.cargaActual) return; // llegó una respuesta más nueva
     this.cargando.set(false);
 
     if (error) {
@@ -84,17 +107,26 @@ export class CatalogService {
     return p ? this.guardar(id, { stock: p.stock > 0 ? 0 : STOCK_REPOSICION }) : Promise.resolve(false);
   }
 
-  ajustarStock(id: string, delta: number): Promise<boolean> {
+  /**
+   * Suma o resta unidades. En producción lo hace la base en una sola operación (`ajustar_stock`), así dos dueños
+   * tocando el mismo plato a la vez no se pisan; el valor que queda es el que devuelve la base.
+   */
+  async ajustarStock(id: string, delta: number): Promise<boolean> {
     const p = this.buscar(id);
-    return p ? this.guardar(id, { stock: Math.min(99_999, Math.max(0, p.stock + delta)) }) : Promise.resolve(false);
+    if (!p) return false;
+    if (environment.modoDemo) return this.guardar(id, { stock: limitarStock(p.stock + delta) });
+    const { data, error } = await this.supabase.client.rpc('ajustar_stock', { p_id: id, p_delta: delta });
+    if (error || typeof data !== 'number') return this.fallo(error ?? 'ajustar_stock no devolvió stock');
+    this.productos.update(lista => lista.map(x => (x.id === id ? { ...x, stock: data } : x)));
+    return true;
   }
 
   fijarStock(id: string, unidades: number): Promise<boolean> {
-    return this.guardar(id, { stock: Number.isFinite(unidades) ? Math.min(99_999, Math.max(0, Math.floor(unidades))) : 0 });
+    return this.guardar(id, { stock: limitarStock(unidades) });
   }
 
   actualizarPrecio(id: string, precio: number): Promise<boolean> {
-    return precio > 0 ? this.guardar(id, { precio }) : Promise.resolve(false);
+    return Number.isFinite(precio) && precio > 0 ? this.guardar(id, { precio }) : Promise.resolve(false);
   }
 
   async agregar(nuevo: NuevoProducto, imagen?: ImagenNueva): Promise<boolean> {

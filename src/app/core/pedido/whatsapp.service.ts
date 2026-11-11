@@ -1,6 +1,28 @@
 import { Injectable } from '@angular/core';
 import { environment } from '../../../environments/environment';
 
+/**
+ * Deja un teléfono argentino en formato internacional para wa.me (54 9 + área + número, sin el 15).
+ * Acepta "381 555-1234", "0381 15 555-1234", "+54 9 381 555 1234", "54 381 5551234"…
+ */
+export function normalizarTelefonoAR(telefono: string): string {
+  let n = telefono.replace(/\D/g, '').replace(/^0+/, '');
+  if (n.startsWith('54')) {
+    n = n.slice(2);
+    if (n.startsWith('9')) n = n.slice(1);
+  }
+  // Formato viejo de celulares: área + 15 + número (el 15 sobra al llamar con 549)
+  if (n.length > 10) {
+    for (const area of [2, 3, 4]) {
+      if (n.slice(area, area + 2) === '15' && n.length - 2 === 10) {
+        n = n.slice(0, area) + n.slice(area + 2);
+        break;
+      }
+    }
+  }
+  return '549' + n;
+}
+
 /** Único punto que sabe cómo abrir un chat de WhatsApp con el local. */
 @Injectable({ providedIn: 'root' })
 export class WhatsAppService {
@@ -12,9 +34,7 @@ export class WhatsAppService {
 
   /** Enlace para escribirle a un cliente (Argentina: agrega 549 si falta el código de país). */
   enlaceACliente(telefono: string, mensaje: string): string {
-    let n = telefono.replace(/\D/g, '').replace(/^0+/, '');
-    if (!n.startsWith('54')) n = '549' + n;
-    return `https://wa.me/${n}?text=${encodeURIComponent(mensaje)}`;
+    return `https://wa.me/${normalizarTelefonoAR(telefono)}?text=${encodeURIComponent(mensaje)}`;
   }
 
   /** Abre el chat con el mensaje listo para enviar. Devuelve false si el navegador lo bloqueó. */

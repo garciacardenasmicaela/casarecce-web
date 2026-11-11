@@ -1,9 +1,9 @@
 @use 'variables' as v;
 @use 'mixins' as m;
-:host { display: grid; place-items: center; min-height: 100dvh; padding: 1rem; background: v.$crema-light; }
-.tarjeta { width: 100%; max-width: 26rem; padding: 2.25rem 1.75rem; gap: 1rem; display: grid; justify-items: center; background: v.$crema-pure; border-radius: 24px;
+:host { @include m.fondo-ondas; display: grid; place-items: center; min-height: 100dvh; padding: 1rem; }
+.tarjeta { width: 100%; max-width: 26rem; padding: 2.25rem 1.75rem; gap: 1rem; display: grid; justify-items: center; background: v.$crema-pure; border-radius: 28px;
   box-shadow: 0 1px 2px rgba(v.$carbon, 0.04), 0 16px 40px rgba(v.$carbon, 0.07); @include m.campos-suaves; }
-h2 { margin: 0; font: 700 1.125rem v.$font-body; color: v.$carbon; }
+h2 { margin: 0; font-size: 1.375rem; color: v.$carbon; }
 .pestanas { width: 100%; }
 .panel, form { display: grid; width: 100%; }
 .panel { padding-top: 1.25rem; }

@@ -1,10 +1,9 @@
-<app-section-header eyebrow="Nuestra Elaboración Diaria" titulo="Explorá por Categoría" [centrado]="true" />
-
-<div class="grilla">
+<div class="barra">
   @for (c of catalogo.categorias; track c.slug) {
     <app-category-pill
       [icono]="c.icono"
       [etiqueta]="c.nombre"
+      [cantidad]="catalogo.conteos()[c.slug]"
       [activa]="catalogo.categoriaActiva() === c.slug"
       (seleccionar)="catalogo.seleccionarCategoria(c.slug)" />
   }

@@ -1,64 +1,70 @@
 @use 'variables' as v;
 @use 'mixins' as m;
 
-// Banda de fondo beige a todo el ancho (igual que "Nosotros"), sin tarjeta
+// Portada: rojo de marca con ondas tono sobre tono y borde ondulado hacia la carta
 :host {
-  display: block;
-  background: v.$crema;
-  border-block: 1px solid v.$crema-border;
-  padding-block: 2.5rem;
-  @include m.desde(v.$bp-lg) { padding-block: 4rem; }
+  display: block; overflow: hidden; isolation: isolate;
+  @include m.fondo-ondas;
+  @include m.borde-onda(v.$crema-light, dentro);
+  color: v.$crema-light;
+  padding-block: 2.5rem 6rem;
+  @include m.mat-desde(v.$mat-md) { padding-block: 4.5rem 7.5rem; }
+  --mat-button-filled-container-color: #{v.$crema-light};
+  --mat-button-filled-label-text-color: #{v.$rojo};
+  --mat-button-outlined-label-text-color: #{v.$crema-light};
+  --mat-button-outlined-outline-color: #{rgba(v.$crema-light, 0.7)};
 }
 
 .hero {
-  @include m.contenedor;
-  display: grid; gap: 2rem; align-items: center;
-  @include m.desde(v.$bp-lg) { grid-template-columns: 1fr 1fr; gap: 3rem; }
+  @include m.contenedor(78rem);
+  display: grid; gap: 3rem; align-items: center;
+  @include m.mat-desde(v.$mat-md) { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 4rem; }
 }
-
-.hero > * { min-width: 0; } // sin esto, la etiqueta (nowrap) ensancha la columna y el hero se sale de la pantalla en celulares angostos
+.hero > * { min-width: 0; }
 .texto { display: grid; gap: 1.25rem; justify-items: start; }
 
-.etiqueta {
-  --mat-chip-elevated-container-color: #{v.$crema-light};
-  --mat-chip-label-text-color: #{v.$carbon};
-  --mat-chip-outline-color: #{v.$crema-border};
-  @include m.etiqueta-marca(0.6875rem, 0.18em);
-}
-.punto { display: inline-block; vertical-align: middle; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: v.$rojo; margin-right: 0.5rem; }
-
-h1 {
-  margin: 0; font-size: 2.25rem; font-weight: 700; line-height: 1.1;
-  @include m.desde(v.$bp-sm) { font-size: 3.5rem; }
-  em { color: v.$rojo; font-style: italic; }
-}
-p { @include m.texto-marca; margin: 0; line-height: 1.6; color: rgba(v.$carbon, 0.85); }
-.texto > p:first-of-type { font-size: 1rem; }
+h1 { margin: 0; font-size: clamp(2.5rem, 7vw + 0.5rem, 5rem); line-height: 1; }
+p { margin: 0; line-height: 1.6; }
+.bajada { max-width: 34rem; font-size: clamp(1.0625rem, 1.2vw + 0.7rem, 1.25rem); }
 
 .botones {
-  display: flex; flex-wrap: wrap; gap: 0.75rem; padding-top: 0.25rem;
-  a { height: 3rem; @include m.etiqueta-marca(0.75rem, 0.15em); @include m.boton-brillo; }
-  .mat-mdc-outlined-button {
-    --mat-button-outlined-label-text-color: #{v.$carbon};
-    --mat-button-outlined-outline-color: #{v.$crema-border};
-    background: v.$crema-light;
-  }
+  display: flex; flex-wrap: wrap; gap: 0.75rem;
+  a { height: 3rem; @include m.etiqueta-marca(0.8125rem, 0.1em); @include m.boton-brillo; }
 }
 
-.invitacion { font-size: 0.8125rem; }
+.invitacion { font-size: 1rem; }
 .enlace {
   border: 0; background: none; padding: 0; cursor: pointer; font: inherit; font-weight: 700;
-  color: v.$rojo; text-decoration: underline; text-underline-offset: 3px;
+  color: inherit; text-decoration: underline; text-underline-offset: 3px;
 }
 
+.hechos {
+  display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; margin: 0.75rem 0 0; padding: 0; list-style: none; font-weight: 500;
+  li { display: inline-flex; align-items: center; gap: 0.5rem; }
+}
+
+// Foto dentro de una roseta, con otra roseta beige detrás y el sello flotando
+.arte {
+  position: relative; width: 100%; max-width: 33.75rem; aspect-ratio: 1; justify-self: center;
+  @include m.mat-desde(v.$mat-md) { justify-self: end; }
+}
+.roseta { position: absolute; inset: 0; @include m.roseta; }
+.fondo { background: v.$beige; transform: rotate(14deg) scale(0.98); animation: gira 40s linear infinite; }
 .foto {
-  border-radius: 1rem; overflow: hidden; border: 4px solid v.$crema-light; background: v.$crema;
-  box-shadow: 0 8px 20px rgba(v.$carbon, 0.12); height: 18.75rem;
-  @include m.desde(v.$bp-sm) { height: 25rem; }
+  @include m.fondo-ondas(#A30C18, v.$rojo-onda);
+  animation: desplegar 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   img { width: 100%; height: 100%; object-fit: cover; display: block; }
 }
+.sello {
+  position: absolute; left: -3%; bottom: 1%; width: clamp(6.5rem, 17vw, 9.25rem);
+  background: v.$crema-light; border-radius: 50%; box-shadow: 0 14px 30px -14px rgba(v.$carbon-800, 0.7);
+  animation: flota 6s ease-in-out infinite;
+}
 
-@media (max-width: 599.98px) {
-  :host { padding-block: 2rem; }
+@keyframes gira { to { transform: rotate(374deg) scale(0.98); } }
+@keyframes flota { 50% { transform: translateY(-10px) rotate(4deg); } }
+@keyframes desplegar { from { opacity: 0; transform: scale(0.92) rotate(-6deg); } }
+
+@include m.mat-hasta(v.$mat-sm) {
   .botones { width: 100%; a { flex: 1 1 100%; } }
 }

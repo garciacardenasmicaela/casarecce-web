@@ -7,6 +7,8 @@ export const STOCK_REPOSICION = 10;
 /** Con este stock o menos se muestra "¡Últimas N u.!". */
 export const STOCK_BAJO = 4;
 export const STOCK_INICIAL_NUEVO = 12;
+/** Tope de unidades por producto (coincide con la restricción de la base). */
+export const STOCK_MAXIMO = 99_999;
 
 export const LOCAL_INFO = {
   nombre: 'Casarecce',

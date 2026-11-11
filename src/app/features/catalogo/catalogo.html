@@ -19,8 +19,8 @@
   </div>
 } @else if (catalogo.visibles().length) {
   <div class="grilla">
-    @for (p of catalogo.visibles(); track p.id) {
-      <app-product-card [producto]="p" [categoria]="catalogo.nombreCategoria(p.categoria)" (agregar)="agregar($event)" />
+    @for (p of catalogo.visibles(); track p.id; let i = $index) {
+      <app-product-card [appReveal]="(i % 3) * 80" [producto]="p" [categoria]="catalogo.nombreCategoria(p.categoria)" (agregar)="agregar($event)" />
     }
   </div>
 } @else {

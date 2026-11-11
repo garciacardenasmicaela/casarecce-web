@@ -1,54 +1,54 @@
 @use 'variables' as v;
 @use 'mixins' as m;
 
-:host { display: block; position: sticky; top: 0; z-index: 40; }
+:host { display: block; position: sticky; top: 0; z-index: 40; transition: box-shadow 0.3s; }
+:host(.elevado) { box-shadow: 0 14px 30px -22px rgba(v.$carbon, 0.55); }
 
 .header {
-  height: 4.5rem; padding: 0;
-  @include m.desde(v.$bp-sm) { height: 6rem; }
-  background: rgba(v.$crema-light, 0.95);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid v.$crema-border;
-  --mat-toolbar-container-background-color: transparent;
-  --mat-toolbar-container-text-color: #{v.$carbon};
+  height: var(--alto-header); padding: 0;
+  @include m.cabecera-fija;
 }
 
 .interior {
-  @include m.contenedor;
+  @include m.contenedor(78rem);
   width: 100%;
   // Tres columnas: izquierda (menú) | logo centrado | derecha (acciones)
-  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0.75rem;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 0.75rem;
 }
 
+// Enlaces: en pantallas grandes (Material "Large"); antes, hamburguesa
 .nav {
-  display: none; gap: 0.5rem;
-  @include m.desde(v.$bp-xl) { display: flex; }
-  a { @include m.etiqueta-marca(0.75rem, 0.15em); font-family: v.$font-brand; color: rgba(v.$carbon, 0.8); &:hover { color: v.$rojo; } }
+  display: none; gap: 0.25rem;
+  @include m.mat-desde(v.$mat-lg) { display: flex; }
+  a { @include m.enlace-nav; }
 }
 
-.hamburguesa { justify-self: start; @include m.desde(v.$bp-xl) { display: none; } }
+.hamburguesa { justify-self: start; @include m.mat-desde(v.$mat-lg) { display: none; } }
 .logo { text-decoration: none; flex: 0 0 auto; }
 .acciones {
   display: flex; align-items: center; justify-content: flex-end; gap: 0.5rem;
-  button, a { font-family: v.$font-brand; font-weight: 700; font-size: 0.75rem; }
+  button, a:not(.admin) { font-family: v.$font-brand; font-weight: 700; font-size: 0.8125rem; min-width: 0; padding-inline: 1rem; }
 }
-.acciones button, .acciones a { min-width: 0; padding-inline: 0.75rem; }
-.solo-sm { display: none; @include m.desde(v.$bp-sm) { display: inline; } }
-.solo-md { display: none; @include m.desde(v.$bp-md) { display: inline; } }
+// El botón de descuento sobra cuando el espacio es justo (Material "Medium")
+.descuento { @include m.mat-hasta(v.$mat-lg) { display: none; } }
 
 .descuento {
-  --mat-button-filled-container-color: #{v.$rosado};
-  --mat-button-filled-label-text-color: #{v.$rojo};
-  border: 1px solid rgba(v.$rojo, 0.2);
+  --mat-button-filled-container-color: #{v.$crema-pure};
+  --mat-button-filled-label-text-color: #{v.$carbon};
+  border: 1.5px solid v.$beige;
+  mat-icon { color: v.$carbon; }
   &.activo {
     --mat-button-filled-container-color: #{rgba(v.$esmeralda, 0.1)};
     --mat-button-filled-label-text-color: #{v.$esmeralda-dark};
     border-color: rgba(v.$esmeralda, 0.3);
+    mat-icon { color: v.$esmeralda; }
   }
 }
 .admin {
-  --mat-button-outlined-label-text-color: #{v.$carbon};
-  --mat-button-outlined-outline-color: #{v.$crema-border};
+  border: 1.5px solid v.$beige; border-radius: 50%;
+  --mat-icon-button-icon-color: #{v.$carbon};
+  transition: border-color 0.2s, background 0.2s;
+  &:hover { border-color: v.$carbon; background: v.$crema; }
 }
 .pedido {
   @include m.boton-brillo; // mismo efecto que las categorías (y se dispara solo al agregar un plato)
@@ -61,10 +61,7 @@
   padding: 0.125rem 0.4375rem; font-size: 0.6875rem; line-height: 1; margin-left: 0.5rem;
 }
 
-
 .espaciador { display: block; }
 
 // Celular: logo centrado + hamburguesa a la izquierda
-@media (max-width: 767.98px) {
-  .interior { gap: 0; }
-}
+@include m.mat-hasta(v.$mat-sm) { .interior { gap: 0; } }

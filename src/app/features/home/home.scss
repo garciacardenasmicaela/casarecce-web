@@ -1,1 +1,7 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+
 :host { display: block; }
+.carta { display: block; }
+// Segunda ola, beige y tenue, justo debajo del borde ondulado de la portada
+.ola-beige { height: 28px; background: m.onda-bg(v.$beige, 0.38) repeat-x 0 0 / 160px 28px; }

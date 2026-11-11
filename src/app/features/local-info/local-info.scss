@@ -1,31 +1,42 @@
 @use 'variables' as v;
 @use 'mixins' as m;
 
+// Banda beige con borde ondulado hacia la carta
 :host {
-  display: block; margin-top: 2rem; padding-block: 4rem;
-  background: v.$crema; border-block: 1px solid v.$crema-border;
+  @include m.borde-onda(v.$crema);
+  display: block; margin-top: 2.5rem; padding-block: clamp(3.5rem, 8vw, 7rem) clamp(4rem, 9vw, 8rem); background: v.$crema;
 }
 
 .contenido {
-  @include m.contenedor; display: grid; gap: 2.5rem; align-items: center;
-  @include m.desde(v.$bp-lg) { grid-template-columns: 5fr 7fr; }
+  @include m.contenedor(78rem); display: grid; gap: 2.5rem; align-items: center;
+  @include m.mat-desde(v.$mat-md) { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(2rem, 6vw, 5.5rem); }
 }
+.contenido > * { min-width: 0; }
 
+// Sello circular con doble aro beige
 .sello { display: flex; justify-content: center; }
-.marco { padding: 2rem; background: v.$crema-pure; width: min(16rem, 100%);
-  @include m.desde(v.$bp-sm) { width: 18rem; } }
+.marco {
+  width: 100%; max-width: 25rem; aspect-ratio: 1; padding: 8%; border-radius: 50%;
+  background: v.$crema-pure; box-shadow: 0 0 0 10px v.$crema, 0 0 0 11px v.$beige;
+}
 
 .historia { display: grid; gap: 1rem;
-  h2 { font-size: 2rem; }
-  > p { @include m.texto-marca; margin: 0; line-height: 1.6; color: rgba(v.$carbon, 0.85); } }
+  h2 { font-size: clamp(1.9rem, 3.4vw + 0.75rem, 3rem); line-height: 1.08; }
+  > p { @include m.texto-marca; margin: 0; max-width: 36rem; font-size: 1.125rem; line-height: 1.6; color: rgba(v.$carbon, 0.85); } }
 
-.pasos { display: grid; gap: 1rem; padding-top: 0.75rem;
-  @include m.desde(v.$bp-sm) { grid-template-columns: repeat(3, 1fr); } }
-.paso { background: v.$crema-pure; --mat-card-outlined-outline-color: #{v.$crema-border}; }
-.paso-titulo { @include m.texto-marca; margin: 0; font-size: 0.875rem; color: v.$rojo; text-transform: uppercase; }
-.paso-texto { margin: 0.25rem 0 0; font-size: 0.75rem; color: rgba(v.$carbon, 0.75); }
-
-@media (max-width: 599.98px) {
-  :host { padding-block: 2.5rem; }
-  .historia h2 { font-size: 1.5rem; }
+// Tres pasos: número en roseta roja sobre cada título
+.pasos { display: grid; gap: clamp(1rem, 2.5vw, 2rem); margin: clamp(1.5rem, 4vw, 2.75rem) 0 0; padding: 0; list-style: none;
+  @include m.mat-desde(v.$mat-sm) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.paso {
+  position: relative; padding-top: 4.25rem;
+  h3 { margin: 0 0 0.25rem; font-size: 1.125rem; color: v.$carbon; letter-spacing: 0; }
+  p { margin: 0; font-size: 1rem; line-height: 1.5; color: rgba(v.$carbon, 0.75); }
+  // Celular: el número queda a la izquierda del texto
+  @include m.mat-hasta(v.$mat-sm) { padding: 0 0 0 4.5rem; min-height: 3.5rem; }
 }
+.numero {
+  @include m.roseta; @include m.numero(700);
+  position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 3.5rem; height: 3.5rem;
+  background: v.$rojo; color: #fff; font-size: 1.35rem; transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.paso:hover .numero { transform: rotate(45deg) scale(1.12); }

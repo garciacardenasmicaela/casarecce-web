@@ -1,3 +1,4 @@
+@use 'sass:string';
 @use 'variables' as v;
 
 // Contenedor centrado
@@ -40,7 +41,7 @@
 @mixin tarjeta-suave {
   --mat-card-outlined-container-color: #{v.$crema-pure};
   --mat-card-outlined-outline-color: #{rgba(v.$crema-border, 0.7)};
-  --mat-card-outlined-container-shape: 20px;
+  --mat-card-outlined-container-shape: 28px;
   --mat-card-outlined-outline-width: 1px;
   box-shadow: 0 1px 2px rgba(v.$carbon, 0.04), 0 8px 24px rgba(v.$carbon, 0.04);
   background: v.$crema-pure;
@@ -49,8 +50,7 @@
 // Título de sección discreto (sin mayúsculas gritonas)
 @mixin titulo-seccion {
   margin: 0;
-  font: 700 1rem v.$font-body;
-  letter-spacing: 0.01em;
+  font-family: v.$font-cocomat; font-weight: 800; font-size: 1.375rem; letter-spacing: 0;
   color: v.$carbon;
 }
 
@@ -83,3 +83,66 @@
     &::after { transform: translateX(120%); }
   }
 }
+
+// ---- Diseño v3: ondas de la guía de estilo y roseta ----
+@function -hex($c) { @return '%23' + string.slice('#{$c}', 2); }
+// Patrón de ondas (portada de la guía): una onda por cada 160px
+@function onda-bg($c, $opacidad: 1) {
+  @return url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='28'%3E%3Cpath d='M0 6Q40-2 80 6T160 6V18Q120 26 80 18T0 18Z' fill='#{-hex($c)}' fill-opacity='#{$opacidad}'/%3E%3C/svg%3E");
+}
+// Borde ondulado que une dos secciones de distinto color
+@function borde-bg($c) {
+  @return url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='20' viewBox='0 0 160 20'%3E%3Cpath d='M0 20V10Q40 0 80 10T160 10V20Z' fill='#{-hex($c)}'/%3E%3C/svg%3E");
+}
+
+// Fondo de color con ondas tono sobre tono
+@mixin fondo-ondas($base: v.$rojo, $onda: v.$rojo-onda, $opacidad: 1) {
+  background-color: $base;
+  background-image: onda-bg($onda, $opacidad);
+  background-size: 160px 28px;
+}
+
+// Borde ondulado de `$color`. "sobre": asoma por encima del elemento; "dentro": ocupa su borde inferior.
+@mixin borde-onda($color, $donde: sobre) {
+  position: relative;
+  &::before, &::after { content: none; }
+  @if $donde == sobre { &::before { content: ''; top: -19px; } } @else { &::after { content: ''; bottom: -1px; } }
+  &::before, &::after {
+    position: absolute; left: 0; right: 0; height: 20px; pointer-events: none;
+    background: borde-bg($color) repeat-x 0 100% / 160px 20px;
+  }
+}
+
+// Recorte en roseta de 8 lóbulos (definida una sola vez en <app-roseta-defs>)
+@mixin roseta { -webkit-clip-path: url(#clip-roseta); clip-path: url(#clip-roseta); }
+
+// Sube un poco al pasar el mouse
+@mixin levitar($alto: 6px) {
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s;
+  &:hover { transform: translateY(-$alto); box-shadow: 0 22px 36px -22px rgba(v.$carbon, 0.45); }
+}
+
+// Cabecera fija translúcida (sitio y panel de control)
+@mixin cabecera-fija {
+  background: rgba(v.$crema-light, 0.92);
+  backdrop-filter: saturate(1.2) blur(10px);
+  border-bottom: 1px solid rgba(v.$carbon, 0.12);
+  --mat-toolbar-container-background-color: transparent;
+  --mat-toolbar-container-text-color: #{v.$carbon};
+}
+
+// Enlace de navegación con línea roja que crece al pasar el mouse (o cuando está activo)
+@mixin enlace-nav {
+  position: relative; font-family: v.$font-brand; font-weight: 600; font-size: 1rem; letter-spacing: 0; text-transform: none;
+  color: v.$carbon; white-space: nowrap;
+  &::after {
+    content: ''; position: absolute; left: 1rem; right: 1rem; bottom: 0.45rem; height: 2px; border-radius: 2px; background: v.$rojo;
+    transform: scaleX(0); transform-origin: left; transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  &:hover::after, &:focus-visible::after, &.activo::after { transform: scaleX(1); }
+  &.activo { color: v.$rojo; }
+}
+
+// Material: hasta/desde un punto de corte (los mismos de BreakpointObserver)
+@mixin mat-hasta($bp) { @media (max-width: $bp - 0.02px) { @content; } }
+@mixin mat-desde($bp) { @media (min-width: $bp) { @content; } }

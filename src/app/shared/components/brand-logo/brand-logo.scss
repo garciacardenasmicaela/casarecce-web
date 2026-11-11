@@ -4,7 +4,7 @@
 :host {
   display: inline-flex;
   align-items: center;
-  gap: 0.875rem;
+  gap: 1rem;
 }
 
 .texto {
@@ -15,17 +15,17 @@
   line-height: 1;
 }
 
-.sup, .inf { @include m.etiqueta-marca(0.625rem, 0.26em); color: v.$carbon; }
+.sup, .inf { @include m.etiqueta-marca(0.6875rem, 0.3em); color: v.$carbon; }
 .sup b { color: v.$rojo; }
-.inf { font-size: 0.5625rem; letter-spacing: 0.28em; opacity: 0.75; }
+.inf { font-size: 0.625rem; letter-spacing: 0.3em; opacity: 0.8; }
 
 .marca {
   font-family: v.$font-brand;
   font-weight: 800;
-  font-size: 1.5rem;
-  letter-spacing: 0.14em;
+  font-size: 1.85rem;
+  letter-spacing: 0.12em;
   color: v.$rojo;
-  margin-block: 0.125rem;
+  margin-block: 0.25rem 0.3rem;
 }
 
 :host(.negativo) {
@@ -34,9 +34,8 @@
   .marca { color: #fff; }
 }
 
-@media (max-width: 479.98px) {
-  :host { gap: 0.5rem; }
-  .marca { font-size: 1.0625rem; letter-spacing: 0.1em; }
-  .sup, .inf { font-size: 0.5rem; letter-spacing: 0.18em; }
-  .inf { font-size: 0.4375rem; }
+@include m.mat-hasta(v.$mat-sm) {
+  :host { gap: 0.625rem; }
+  .marca { font-size: 1.3rem; letter-spacing: 0.1em; }
+  .sup, .inf { display: none; }
 }

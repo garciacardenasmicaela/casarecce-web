@@ -68,6 +68,9 @@ export interface ResultadoValidacion {
   motivo?: 'inexistente' | 'usado' | 'vencido' | 'demasiados_intentos' | 'error';
 }
 
+/** `error` = no se pudo consultar (red / servidor): el código NO se consumió y se puede reintentar. */
+export type ResultadoCanje = 'ok' | 'invalido' | 'error';
+
 export interface LineaCarrito {
   productoId: string;
   cantidad: number;

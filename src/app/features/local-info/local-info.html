@@ -1,25 +1,24 @@
 <div class="contenido">
-  <div class="sello">
-    <mat-card appearance="outlined" class="marco"><app-brand-seal /></mat-card>
+  <div class="sello" appReveal>
+    <div class="marco"><app-brand-seal /></div>
   </div>
 
   <div class="historia">
-    <app-section-header eyebrow="Tradición &amp; Calidad" titulo="El verdadero sabor artesanal en cada mesa" />
-    <p>
+    <app-section-header titulo="El verdadero sabor artesanal en cada mesa" appReveal />
+    <p [appReveal]="100">
       En <strong>Casarecce</strong> elaboramos pastas frescas, comidas listas para tu freezer y pastelería tradicional
       respetando los tiempos del trabajo hecho a mano. Usamos materia prima fresca, sin conservantes artificiales,
       para que disfrutes un almuerzo o merienda inolvidable.
     </p>
 
-    <div class="pasos">
-      @for (paso of pasos; track paso.titulo) {
-        <mat-card appearance="outlined" class="paso">
-          <mat-card-content>
-            <p class="paso-titulo">{{ paso.titulo }}</p>
-            <p class="paso-texto">{{ paso.texto }}</p>
-          </mat-card-content>
-        </mat-card>
+    <ol class="pasos">
+      @for (paso of pasos; track paso.titulo; let i = $index) {
+        <li class="paso" [appReveal]="150 + i * 100">
+          <span class="numero" aria-hidden="true">{{ i + 1 }}</span>
+          <h3>{{ paso.titulo }}</h3>
+          <p>{{ paso.texto }}</p>
+        </li>
       }
-    </div>
+    </ol>
   </div>
 </div>

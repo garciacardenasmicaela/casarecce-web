@@ -11,6 +11,8 @@ import { MatRippleModule } from '@angular/material/core';
 export class CategoryPill {
   icono = input.required<string>();
   etiqueta = input.required<string>();
+  /** Contador opcional (cantidad de productos de la categoría). */
+  cantidad = input<number>();
   activa = input(false);
   seleccionar = output<void>();
 }

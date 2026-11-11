@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { environment } from '../../../environments/environment';
-import { DatosDescuento, ResultadoSolicitud, ResultadoValidacion } from '../models';
+import { DatosDescuento, ResultadoCanje, ResultadoSolicitud, ResultadoValidacion } from '../models';
 import { CustomerService } from '../services/customer.service';
 import { SupabaseService } from '../services/supabase.service';
 import { DIAS_VIGENCIA, estadoDeCodigo, generarCodigoDemo, normalizarCodigo } from './codigo.utils';
@@ -30,11 +30,19 @@ export class CodigosApi {
     return data as ResultadoValidacion;
   }
 
-  async canjear(codigo: string): Promise<boolean> {
-    if (environment.modoDemo) return this.canjearDemo(codigo);
-    const { data, error } = await this.supabase.client.rpc('canjear_codigo', { p_codigo: codigo });
-    if (error) console.error(error);
-    return data === true;
+  async canjear(codigo: string): Promise<ResultadoCanje> {
+    if (environment.modoDemo) return this.canjearDemo(codigo) ? 'ok' : 'invalido';
+    try {
+      const { data, error } = await this.supabase.client.rpc('canjear_codigo', { p_codigo: codigo });
+      if (error) {
+        console.error(error);
+        return 'error';
+      }
+      return data === true ? 'ok' : 'invalido';
+    } catch (e) {
+      console.error(e);
+      return 'error';
+    }
   }
 
   // ---------- modo demo ----------
@@ -68,7 +76,8 @@ export class CodigosApi {
         ? lista.map(c => (c === existente ? { ...c, dni, codigo } : c))
         : [{ nombre: d.nombre, whatsapp: '', email: d.email, dni, codigo }, ...lista],
     );
-    return existente ? 'renovado' : 'nuevo';
+    // Igual que la función SQL: 'renovado' solo si ya tenía un código (vencido); si no, es un código nuevo
+    return existente?.codigo ? 'renovado' : 'nuevo';
   }
 
   private validarDemo(codigo: string): ResultadoValidacion {

@@ -61,6 +61,9 @@
         </mat-card>
       }
     </div>
+    @if (hayMas()) {
+      <button mat-stroked-button type="button" class="mas" (click)="cargarMas()">Ver pedidos anteriores</button>
+    }
   } @else {
     <app-empty-state icono="receipt_long" mensaje="Todavía no hay pedidos en esta vista." />
   }

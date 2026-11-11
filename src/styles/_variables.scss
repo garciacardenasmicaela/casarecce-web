@@ -1,11 +1,14 @@
 // Cromática oficial Casarecce (diseño v2)
 $rojo: #DD1323;
 $rojo-dark: #B50E1B;       // hover y footer
-$crema: #F3ECE1;           // almendra: hero, medallones, "Nosotros"
-$crema-light: #FAF7F2;     // fondo general
-$crema-pure: #FFFDF9;      // tarjetas
-$crema-border: #E6DDD0;    // bordes
+$crema: #F0EADA;           // bandas de sección ("Nosotros")
+$crema-light: #F8F4EA;     // fondo general
+$crema-pure: #FFFDF8;      // tarjetas
+$crema-border: #E4DCC8;    // bordes
+$beige: #DDD5C0;           // beige oficial de la guía de estilo
 $carbon: #3C3847;
+$carbon-800: #2E2B38;      // footer
+$rojo-onda: #C20E1F;       // ondas rojo sobre rojo (portada de la guía)
 $rosado: #FFF5F5;          // botones de beneficio
 $esmeralda: #059669;       // WhatsApp / beneficio activo
 $esmeralda-dark: #047857;
@@ -18,10 +21,14 @@ $ambar-borde: #FDE68A;
 $font-cocomat: 'CocomatAlpha', 'Outfit', 'Plus Jakarta Sans', sans-serif;
 $font-brand: 'Outfit', 'Plus Jakarta Sans', sans-serif;
 $font-num: 'Outfit', 'Plus Jakarta Sans', sans-serif;
-$font-serif: 'Playfair Display', serif;
 $font-body: 'Plus Jakarta Sans', sans-serif;
 
 $bp-sm: 640px;
 $bp-md: 768px;
 $bp-lg: 1024px;
 $bp-xl: 1280px;
+
+// Puntos de corte de Angular Material (los mismos que usa BreakpointObserver)
+$mat-sm: 600px;   // XSmall: hasta 599.98px
+$mat-md: 960px;   // Small: 600–959.98px
+$mat-lg: 1280px;  // Medium: 960–1279.98px

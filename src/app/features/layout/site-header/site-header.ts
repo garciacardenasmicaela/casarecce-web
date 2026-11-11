@@ -1,5 +1,5 @@
-import { BreakpointObserver } from '@angular/cdk/layout';
-import { Component, ElementRef, effect, inject, viewChild } from '@angular/core';
+import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
+import { Component, ElementRef, effect, inject, signal, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
 import { MatButtonModule } from '@angular/material/button';
@@ -8,6 +8,7 @@ import { MatDividerModule } from '@angular/material/divider';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { RouterLink } from '@angular/router';
 import { CartService } from '../../../core/services/cart.service';
 import { DescuentoService } from '../../../core/descuento/descuento.service';
@@ -16,18 +17,22 @@ import { BrandLogo } from '../../../shared/components/brand-logo/brand-logo';
 
 @Component({
   selector: 'app-site-header',
-  imports: [MatBadgeModule, MatDividerModule, MatMenuModule, MatToolbarModule, MatButtonModule, MatIconModule, RouterLink, BrandLogo],
+  imports: [MatBadgeModule, MatDividerModule, MatMenuModule, MatToolbarModule, MatTooltipModule, MatButtonModule, MatIconModule, RouterLink, BrandLogo],
   templateUrl: './site-header.html',
   styleUrl: './site-header.scss',
+  host: { '[class.elevado]': 'elevado()', '(window:scroll)': 'elevado.set(scrollY > 8)' },
 })
 export class SiteHeader {
   protected readonly cart = inject(CartService);
   protected readonly dialogs = inject(DialogsService);
   protected readonly descuento = inject(DescuentoService);
 
-  /** Celular: menos de 768px. Ahí solo quedan el logo y la hamburguesa. */
+  /** Header con sombra apenas se empieza a bajar. */
+  protected readonly elevado = signal(false);
+
+  /** Celular y tablet vertical (breakpoints XSmall y Small de Material): solo quedan el logo y la hamburguesa. */
   protected readonly esMovil = toSignal(
-    inject(BreakpointObserver).observe('(max-width: 767.98px)').pipe(map(r => r.matches)),
+    inject(BreakpointObserver).observe([Breakpoints.XSmall, Breakpoints.Small]).pipe(map(r => r.matches)),
     { initialValue: false },
   );
 

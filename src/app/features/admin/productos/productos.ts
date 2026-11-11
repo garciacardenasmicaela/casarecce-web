@@ -22,7 +22,8 @@ export class AdminProductos {
 
   async alternarStock(id: string) {
     if (!(await this.catalogo.alternarStock(id))) return;
-    const p = this.catalogo.buscar(id)!;
+    const p = this.catalogo.buscar(id);
+    if (!p) return;
     this.notificar.mostrar(`${p.nombre}: ${p.stock > 0 ? p.stock + " u. disponibles" : "Agotado por hoy"}`);
   }
 

@@ -47,12 +47,14 @@ export class AdminClientes implements OnInit {
   }
 
   protected async copiar(c: Cliente) {
+    if (!c.codigo) return;
+    const texto = formatearCodigo(c.codigo.codigo);
     try {
-      await navigator.clipboard.writeText(formatearCodigo(c.codigo!.codigo));
+      await navigator.clipboard.writeText(texto);
       this.notificar.mostrar('Código copiado');
     } catch {
       // Sin permiso de portapapeles (p. ej. página sin https): se muestra el código para copiarlo a mano
-      this.notificar.mostrar(`Código: ${formatearCodigo(c.codigo!.codigo)}`);
+      this.notificar.mostrar(`Código: ${texto}`);
     }
   }
 }

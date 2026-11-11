@@ -1,7 +1,8 @@
 @use 'variables' as v;
 @use 'mixins' as m;
 
-:host { display: block; @include m.contenedor; padding-block: 2.5rem; }
+:host { display: block; @include m.contenedor(78rem); padding-block: 2.5rem 4rem; }
+@include m.mat-hasta(v.$mat-sm) { :host { padding-inline: 0.75rem; } }
 
 .cabecera {
   display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 2rem; padding-bottom: 1rem;
@@ -18,8 +19,10 @@
 }
 
 .grilla {
-  display: grid; gap: 1.75rem;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  // Celular: 2 columnas (2 tarjetas por fila); tablet y escritorio: tantas como entren
+  display: grid; gap: 0.75rem; grid-template-columns: repeat(2, minmax(0, 1fr));
+  @include m.mat-desde(v.$mat-sm) { gap: clamp(1rem, 2.5vw, 2rem); grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+  @include m.mat-desde(v.$mat-lg) { grid-template-columns: repeat(auto-fill, minmax(17.5rem, 1fr)); }
 }
 
 .error-carga { display: grid; justify-items: center; gap: 1rem; padding-block: 1rem;

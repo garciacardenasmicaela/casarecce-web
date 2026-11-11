@@ -9,15 +9,16 @@ export class StoreStatusService {
   private readonly supabase = inject(SupabaseService);
 
   readonly estado = signal<EstadoLocal>('abierto');
-  readonly etiqueta = computed(() => ESTADOS_LOCAL.find(e => e.valor === this.estado())!.etiqueta);
+  readonly etiqueta = computed(() => ESTADOS_LOCAL.find(e => e.valor === this.estado())?.etiqueta ?? '');
 
   constructor() {
     if (!environment.modoDemo) void this.cargar();
   }
 
   async cargar() {
-    const { data } = await this.supabase.client.from('local_config').select('estado').eq('id', 1).maybeSingle();
-    if (data) this.estado.set(data.estado as EstadoLocal);
+    const { data, error } = await this.supabase.client.from('local_config').select('estado').eq('id', 1).maybeSingle();
+    if (error) return console.error('No se pudo leer el estado del local', error);
+    if (data && ESTADOS_LOCAL.some(e => e.valor === data.estado)) this.estado.set(data.estado as EstadoLocal);
   }
 
   async cambiar(estado: EstadoLocal): Promise<boolean> {

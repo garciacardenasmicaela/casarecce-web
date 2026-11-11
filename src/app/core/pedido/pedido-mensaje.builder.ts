@@ -67,16 +67,16 @@ export class PedidoMensajeBuilder {
   }
 
   private entrega(d: DatosPedido, r: ResumenPedido) {
-    const entrega = OPCIONES_ENTREGA.find(o => o.valor === d.entrega)!;
-    const lineas = ['*ENTREGA*', `Para cuándo: ${d.cuando}`, `Forma de entrega: *${entrega.detalle}*`];
+    const entrega = OPCIONES_ENTREGA.find(o => o.valor === d.entrega);
+    const lineas = ['*ENTREGA*', `Para cuándo: ${d.cuando}`, `Forma de entrega: *${entrega?.detalle ?? d.entrega}*`];
     if (d.entrega === 'uber_flash') lineas.push('_El envío corre por cuenta del cliente._');
     if (r.localCerrado) lineas.push('_Pedido enviado con el local cerrado: queda como encargo._');
     return lineas.join('\n');
   }
 
   private pago(d: DatosPedido, r: ResumenPedido) {
-    const pago = OPCIONES_PAGO.find(o => o.valor === d.pago)!;
-    const lineas = ['*PAGO*', `Forma de pago: *${pago.detalle}*`];
+    const pago = OPCIONES_PAGO.find(o => o.valor === d.pago);
+    const lineas = ['*PAGO*', `Forma de pago: *${pago?.detalle ?? d.pago}*`];
     if (d.pago === 'efectivo' && d.efectivoCon) lineas.push(`Abona con: ${d.efectivoCon}`);
     if (d.pago === 'transferencia') lineas.push(`_Pasar Alias/CBU para transferir ${this.precio.transform(r.total)}._`);
     return lineas.join('\n');

@@ -5,7 +5,9 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
-    "watch": "ng build --watch --configuration development"
+    "watch": "ng build --watch --configuration development",
+    "test:unit": "tsc -p tsconfig.spec.json && node -e \"require('fs').writeFileSync('.test-build/package.json','{\\\"type\\\":\\\"module\\\"}')\" && node --import ./test/register.mjs --test \".test-build/test/**/*.spec.js\"",
+    "test": "npm run test:unit"
   },
   "private": true,
   "dependencies": {

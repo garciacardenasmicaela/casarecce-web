@@ -1,14 +1,14 @@
 import { Component, inject } from '@angular/core';
 import { CatalogService } from '../../core/services/catalog.service';
 import { CategoryPill } from '../../shared/components/category-pill/category-pill';
-import { SectionHeader } from '../../shared/components/section-header/section-header';
 
+/** Barra de filtros de la carta: queda pegada bajo el header mientras se recorren los productos. */
 @Component({
   selector: 'app-categorias',
-  imports: [SectionHeader, CategoryPill],
+  imports: [CategoryPill],
   templateUrl: './categorias.html',
   styleUrl: './categorias.scss',
-  host: { id: 'categorias' },
+  host: { id: 'categorias', role: 'group', 'aria-label': 'Categorías de la carta' },
 })
 export class Categorias {
   protected readonly catalogo = inject(CatalogService);

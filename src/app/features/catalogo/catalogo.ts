@@ -10,11 +10,12 @@ import { DescuentoService } from '../../core/descuento/descuento.service';
 import { NotificationService } from '../../core/services/notification.service';
 import { EmptyState } from '../../shared/components/empty-state/empty-state';
 import { ProductCard } from '../../shared/components/product-card/product-card';
+import { Reveal } from '../../shared/directives/reveal.directive';
 import { SectionHeader } from '../../shared/components/section-header/section-header';
 
 @Component({
   selector: 'app-catalogo',
-  imports: [MatButtonModule, MatChipsModule, MatIconModule, MatProgressBarModule, ProductCard, SectionHeader, EmptyState],
+  imports: [MatButtonModule, MatChipsModule, MatIconModule, MatProgressBarModule, ProductCard, SectionHeader, EmptyState, Reveal],
   templateUrl: './catalogo.html',
   styleUrl: './catalogo.scss',
   host: { id: 'catalogo' },

@@ -1,26 +1,34 @@
-<div class="hero">
+<div class="hero" #zona>
   <div class="texto">
-    <mat-chip class="etiqueta etiqueta-ajustable"><span class="punto"></span> Pastificio &amp; Pasticceria en Tucumán</mat-chip>
+    <h1 appReveal>Dulces y pastas hechas a mano, como en casa.</h1>
 
-    <h1>Dulces y pastas hechas a mano, <em>como en casa.</em></h1>
-
-    <p>
+    <p class="bajada" [appReveal]="100">
       Amasamos cada mañana con sémola seleccionada, huevos de campo y rellenos abundantes.
-      Armá tu pedido en pocos clics y envialo directo a nuestro WhatsApp sin registros complicados.
+      Armá tu pedido en pocos clics y enviálo directo a nuestro WhatsApp, sin registros complicados.
     </p>
 
-    <div class="botones">
-      <a mat-flat-button routerLink="/" fragment="catalogo">Ver Carta del Día <mat-icon iconPositionEnd>arrow_downward</mat-icon></a>
-      <a mat-stroked-button routerLink="/" fragment="nosotros">Nuestra Historia</a>
+    <div class="botones" [appReveal]="200">
+      <a mat-flat-button routerLink="/" fragment="catalogo">Ver la carta del día <mat-icon iconPositionEnd>arrow_downward</mat-icon></a>
+      <a mat-stroked-button routerLink="/" fragment="nosotros">Conocé Casarecce</a>
     </div>
 
-    <p class="invitacion">
-      ¿Es tu primer pedido? Registrá tus datos y obtené un
-      <button type="button" class="enlace" (click)="dialogs.abrirDescuento()">10% de descuento</button>
+    <p class="invitacion" [appReveal]="300">
+      ¿Es tu primer pedido?
+      <button type="button" class="enlace" (click)="dialogs.abrirDescuento()">Pedí tu código de 10% de descuento</button>
     </p>
+
+    <ul class="hechos" [appReveal]="400">
+      @for (h of hechos; track h) {
+        <li><app-brand-monogram [tamano]="26" fondo="#F8F4EA" trazo="#DD1323" />{{ h }}</li>
+      }
+    </ul>
   </div>
 
-  <div class="foto">
-    <img [src]="imagen" alt="Pastas frescas artesanales Casarecce" fetchpriority="high" decoding="async" appImgFallback>
+  <div class="arte" [appParallax]="zona">
+    <div class="roseta fondo" aria-hidden="true"></div>
+    <div class="roseta foto">
+      <img [src]="imagen" alt="Pastas frescas artesanales Casarecce" fetchpriority="high" decoding="async" appImgFallback>
+    </div>
+    <app-brand-seal class="sello" aria-hidden="true" />
   </div>
 </div>

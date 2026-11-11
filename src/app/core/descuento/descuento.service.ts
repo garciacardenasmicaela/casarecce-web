@@ -1,5 +1,5 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
-import { DatosDescuento, ResultadoSolicitud } from '../models';
+import { DatosDescuento, ResultadoCanje, ResultadoSolicitud } from '../models';
 import { NotificationService } from '../services/notification.service';
 import { CodigosApi } from './codigos.api';
 import { normalizarCodigo } from './codigo.utils';
@@ -38,16 +38,19 @@ export class DescuentoService {
     return { ok: false, mensaje: motivos[r.motivo ?? 'error'] };
   }
 
-  /** Se llama al confirmar el pedido: marca el código como usado. false = ya no es válido. */
-  async canjear(): Promise<boolean> {
+  /**
+   * Se llama al confirmar el pedido: marca el código como usado.
+   * 'invalido' = ya no sirve (se quita el descuento) · 'error' = falló la conexión (se conserva para reintentar).
+   */
+  async canjear(): Promise<ResultadoCanje> {
     const codigo = this.codigoAplicado();
-    if (!codigo) return true;
-    const ok = await this.api.canjear(codigo);
-    if (!ok) {
+    if (!codigo) return 'ok';
+    const resultado = await this.api.canjear(codigo);
+    if (resultado === 'invalido') {
       this.codigoAplicado.set(null);
       this.notificar.mostrar('Tu código ya no es válido, se quitó el descuento del pedido.');
     }
-    return ok;
+    return resultado;
   }
 
   quitar() {
