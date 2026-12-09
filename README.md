@@ -1,6 +1,26 @@
-# Casarecce-web
+# Casarecce · Web y catálogo
 
-Sitio web y catálogo online de Casarecce. Angular + Angular Material + Supabase.
+Sitio y catálogo online de **Casarecce Dulces & Pastas** (Tucumán), una fábrica de pastas frescas. El cliente ve los productos con stock real, arma su pedido y lo envía por WhatsApp. El dueño maneja productos, precios, fotos y clientes desde un panel propio.
+
+> Proyecto real para un negocio familiar. Diseñado y desarrollado por [Micaela García Cárdenas](https://github.com/garciacardenasmicaela) · [Portfolio](https://garciacardenasmicaela.github.io)
+
+| Catálogo | Pedido |
+| --- | --- |
+| ![Catálogo con fotos, porciones y stock del día](https://garciacardenasmicaela.github.io/proyectos/casarecce-web/1-catalogo.webp) | ![Pedido armado listo para enviar por WhatsApp](https://garciacardenasmicaela.github.io/proyectos/casarecce-web/2-pedido.webp) |
+
+**Tecnologías:** Angular 20 · Angular Material · TypeScript · Supabase (PostgreSQL, RLS, Edge Functions) · GitHub Actions
+
+## Qué hace
+
+- Catálogo por categorías con stock en tiempo real (compartido con el [sistema de caja](https://github.com/garciacardenasmicaela/casarecce-caja)).
+- Carrito que arma el pedido y lo envía por WhatsApp; cada pedido queda en el historial del admin.
+- Panel de administración: stock, precios, fotos (se optimizan solas a WebP) y clientes.
+- Código de 10% OFF de un solo uso, que vence a los 7 días y se controla por DNI desde la base.
+- Límite de intentos, reglas de seguridad (RLS), copias de seguridad automáticas y tests unitarios.
+
+---
+
+## Documentación técnica
 
 ## Puesta en marcha
 1. `npm install`
