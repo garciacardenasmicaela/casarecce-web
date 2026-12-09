@@ -133,3 +133,7 @@ create index if not exists pedidos_cliente_idx on pedidos (cliente_id);
 create index if not exists productos_categoria_idx on productos (categoria);
 alter table productos drop constraint if exists productos_stock_max;
 alter table productos add constraint productos_stock_max check (stock <= 99999);
+
+-- ---------- 6) Permisos: Supabase da EXECUTE a anon por defecto en funciones nuevas ----------
+revoke execute on function permitir_intento(text, int, int) from anon, authenticated; -- solo la usan las otras funciones
+revoke execute on function ajustar_stock(uuid, int) from anon;                          -- solo admins autenticados
