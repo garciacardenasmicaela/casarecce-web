@@ -17,7 +17,7 @@ import { Reveal } from '../../shared/directives/reveal.directive';
 })
 export class Hero {
   protected readonly dialogs = inject(DialogsService);
-  protected readonly imagen =
-    'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&q=80&w=1000';
+  // Foto real de Casarecce (sesión de fotos de noviembre 2026): ravioles con salsa pomodoro.
+  protected readonly imagen = '/img/hero-ravioles.webp';
   protected readonly hechos = ['Elaboración diaria', 'Sémola seleccionada y huevos de campo', 'Sin conservantes artificiales'];
 }
